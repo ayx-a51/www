@@ -53,6 +53,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--white);outline-off
 .top .name{font-weight:900;letter-spacing:.06em;font-size:clamp(1rem,2vw,1.2rem)}
 .top .toplink{margin-left:auto;color:var(--gray);text-decoration:none;font-weight:700;font-size:.9rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);border-radius:12px;padding:.55em 1em;white-space:nowrap}
 .top .toplink:hover{color:var(--white);border-color:var(--white)}
+.top .toplink+.toplink{margin-left:0}
 
 /* ---------- hero ---------- */
 .hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(40px,7vw,110px)}
@@ -85,8 +86,8 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--white);outline-off
 .play:hover{background:var(--red);color:var(--white)}
 .play:hover .tri{border-left-color:var(--white)}
 .free{margin-top:14px;color:var(--gray);font-size:.88rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
-/* Until the App Store page is live; then an App Store button joins the Google Play one. */
-.soon{margin-top:6px;color:var(--gray);font-size:.88rem;letter-spacing:.06em;font-weight:600}
+.stores{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(22px,3vw,36px)}
+.stores .play{margin-top:0;white-space:nowrap}
 
 .hero-art{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.8vw,22px)}
 .hero-art .hsq{aspect-ratio:1;border-radius:var(--r);display:grid;place-items:center}
@@ -162,7 +163,7 @@ figure{margin:0}
 @supports ((-webkit-text-stroke:2px #fff) and (paint-order:stroke)){
   .cta h2 .hollow{color:var(--bg);-webkit-text-stroke:clamp(3px,.48vw,5px) var(--white);paint-order:stroke fill}
 }
-.cta .play{margin-top:clamp(24px,3.4vw,40px)}
+.cta .stores{margin-top:clamp(24px,3.4vw,40px)}
 
 /* ---------- footer ---------- */
 footer{border-top:5px solid var(--white);padding-block:clamp(28px,4vw,48px);margin-top:clamp(30px,5vw,70px)}
@@ -188,6 +189,7 @@ footer .copy{margin-left:auto;color:var(--gray);font-size:.92rem}
 }
 @media (max-width:420px){
   .top .toplink{display:none}
+  .stores .play{white-space:normal}
 }
 </style>
 </head>
@@ -196,6 +198,7 @@ footer .copy{margin-left:auto;color:var(--gray);font-size:.92rem}
 <header class="wrap top">
   <img src="FOCUSQUARE.svg" alt="" width="46" height="46">
   <span class="name">FOCUSQUARE</span>
+  <a class="toplink" href="https://apps.apple.com/app/id6835436554">App&nbsp;Store</a>
   <a class="toplink" href="https://play.google.com/store/apps/details?id=io.a51.focusquare">Google&nbsp;Play</a>
 </header>
 
@@ -207,9 +210,11 @@ footer .copy{margin-left:auto;color:var(--gray);font-size:.92rem}
       <div class="heroCopy">
         <p class="tag">Simple focus timer with 8 customizable presets and cross-device sync.</p>
         <p class="pitch">One tap. Full focus.</p>
-        <a class="play" href="https://play.google.com/store/apps/details?id=io.a51.focusquare"><span class="tri" aria-hidden="true"></span>Get it on Google&nbsp;Play</a>
-        <p class="free">Free &middot; Android &middot; In&#8209;app purchases</p>
-        <p class="soon">iPhone &amp; iPad: coming soon to the App&nbsp;Store</p>
+        <div class="stores">
+          <a class="play" href="https://apps.apple.com/app/id6835436554">Get it on the App&nbsp;Store</a>
+          <a class="play" href="https://play.google.com/store/apps/details?id=io.a51.focusquare"><span class="tri" aria-hidden="true"></span>Get it on Google&nbsp;Play</a>
+        </div>
+        <p class="free">Free &middot; iPhone, iPad &amp; Android &middot; In&#8209;app purchases</p>
       </div>
     </div>
     <div class="hero-art" aria-hidden="true">
@@ -336,9 +341,11 @@ footer .copy{margin-left:auto;color:var(--gray);font-size:.92rem}
 
   <section class="wrap cta" aria-label="Download">
     <h2>One tap.<br><span class="hollow">Full focus.</span></h2>
-    <a class="play" href="https://play.google.com/store/apps/details?id=io.a51.focusquare"><span class="tri" aria-hidden="true"></span>Get it on Google&nbsp;Play</a>
-    <p class="free">Free &middot; Android &middot; In&#8209;app purchases</p>
-    <p class="soon">iPhone &amp; iPad: coming soon to the App&nbsp;Store</p>
+    <div class="stores">
+      <a class="play" href="https://apps.apple.com/app/id6835436554">Get it on the App&nbsp;Store</a>
+      <a class="play" href="https://play.google.com/store/apps/details?id=io.a51.focusquare"><span class="tri" aria-hidden="true"></span>Get it on Google&nbsp;Play</a>
+    </div>
+    <p class="free">Free &middot; iPhone, iPad &amp; Android &middot; In&#8209;app purchases</p>
   </section>
 
 </main>
