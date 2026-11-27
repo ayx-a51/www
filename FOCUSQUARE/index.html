@@ -81,13 +81,15 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--white);outline-off
 .heroCopy{grid-column:1/5;grid-row:2/7;align-self:start;padding-top:clamp(10px,1.6vw,26px);padding-right:clamp(8px,1.4vw,22px)}
 .tag{margin-top:clamp(18px,2.6vw,30px);color:var(--gray);font-size:clamp(1rem,1.6vw,1.25rem);max-width:34ch}
 .pitch{margin-top:.9em;font-weight:900;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(1.15rem,2.2vw,1.6rem)}
-.play{display:inline-flex;align-items:center;gap:.7em;margin-top:clamp(22px,3vw,36px);background:var(--white);color:#0C0C0C;text-decoration:none;font-weight:900;text-transform:uppercase;letter-spacing:.08em;font-size:clamp(.92rem,1.4vw,1.05rem);padding:1em 1.5em;border-radius:16px}
-.play .tri{width:0;height:0;border-left:.75em solid #0C0C0C;border-top:.48em solid transparent;border-bottom:.48em solid transparent}
-.play:hover{background:var(--red);color:var(--white)}
-.play:hover .tri{border-left-color:var(--white)}
 .free{margin-top:14px;color:var(--gray);font-size:.88rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
-.stores{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(22px,3vw,36px)}
-.stores .play{margin-top:0;white-space:nowrap}
+/* Apple's and Google's official badges, unmodified: the black App Store badge first,
+   both the same height (40-56px), at least a quarter of that height as clear space.
+   They shrink to stay side by side: together they are 6.35 times as wide as tall. */
+.stores{container-type:inline-size;display:flex;flex-wrap:wrap;gap:14px;margin-top:clamp(22px,3vw,36px)}
+.badge{--bh:clamp(40px,calc((100cqi - 14px) / 6.35),56px);display:block;border-radius:calc(var(--bh) * .18)}
+.badge img{display:block;height:56px;width:auto}
+@supports (width:1cqi){.badge img{height:var(--bh)}}
+.badge:focus-visible{outline:2px solid var(--white);outline-offset:4px}
 
 .hero-art{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.8vw,22px)}
 .hero-art .hsq{aspect-ratio:1;border-radius:var(--r);display:grid;place-items:center}
@@ -189,7 +191,6 @@ footer .copy{margin-left:auto;color:var(--gray);font-size:.92rem}
 }
 @media (max-width:420px){
   .top .toplink{display:none}
-  .stores .play{white-space:normal}
 }
 </style>
 </head>
@@ -211,8 +212,8 @@ footer .copy{margin-left:auto;color:var(--gray);font-size:.92rem}
         <p class="tag">Simple focus timer with 8 customizable presets and cross-device sync.</p>
         <p class="pitch">One tap. Full focus.</p>
         <div class="stores">
-          <a class="play" href="https://apps.apple.com/app/id6835436554">Get it on the App&nbsp;Store</a>
-          <a class="play" href="https://play.google.com/store/apps/details?id=io.a51.focusquare"><span class="tri" aria-hidden="true"></span>Get it on Google&nbsp;Play</a>
+          <a class="badge" href="https://apps.apple.com/app/id6835436554"><img src="img/badge-app-store.svg" width="120" height="40" alt="Download on the App Store"></a>
+          <a class="badge" href="https://play.google.com/store/apps/details?id=io.a51.focusquare"><img src="img/badge-google-play.png" width="564" height="168" alt="Get it on Google Play"></a>
         </div>
         <p class="free">Free &middot; iPhone, iPad &amp; Android &middot; In&#8209;app purchases</p>
       </div>
@@ -342,8 +343,8 @@ footer .copy{margin-left:auto;color:var(--gray);font-size:.92rem}
   <section class="wrap cta" aria-label="Download">
     <h2>One tap.<br><span class="hollow">Full focus.</span></h2>
     <div class="stores">
-      <a class="play" href="https://apps.apple.com/app/id6835436554">Get it on the App&nbsp;Store</a>
-      <a class="play" href="https://play.google.com/store/apps/details?id=io.a51.focusquare"><span class="tri" aria-hidden="true"></span>Get it on Google&nbsp;Play</a>
+      <a class="badge" href="https://apps.apple.com/app/id6835436554"><img src="img/badge-app-store.svg" width="120" height="40" alt="Download on the App Store" loading="lazy"></a>
+      <a class="badge" href="https://play.google.com/store/apps/details?id=io.a51.focusquare"><img src="img/badge-google-play.png" width="564" height="168" alt="Get it on Google Play" loading="lazy"></a>
     </div>
     <p class="free">Free &middot; iPhone, iPad &amp; Android &middot; In&#8209;app purchases</p>
   </section>
