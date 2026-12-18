@@ -1,7 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url><loc>https://a51.io/</loc><lastmod>2026-11-23</lastmod></url>
-  <url><loc>https://a51.io/FOCUSQUARE/</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://a51.io/FOCUSQUARE/privacy.html</loc><lastmod>2026-11-16</lastmod></url>
-  <url><loc>https://a51.io/FOCUSQUARE/data_deletion.html</loc><lastmod>2026-11-06</lastmod></url>
+  <url>
+    <loc>https://a51.io/FOCUSQUARE/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://a51.io/FOCUSQUARE/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://a51.io/FOCUSQUARE/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://a51.io/FOCUSQUARE/"/>
+  </url>
+  <url>
+    <loc>https://a51.io/FOCUSQUARE/de/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://a51.io/FOCUSQUARE/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://a51.io/FOCUSQUARE/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://a51.io/FOCUSQUARE/"/>
+  </url>
+  <url>
+    <loc>https://a51.io/FOCUSQUARE/privacy.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://a51.io/FOCUSQUARE/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://a51.io/FOCUSQUARE/de/datenschutz.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://a51.io/FOCUSQUARE/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://a51.io/FOCUSQUARE/de/datenschutz.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://a51.io/FOCUSQUARE/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://a51.io/FOCUSQUARE/de/datenschutz.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://a51.io/FOCUSQUARE/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://a51.io/FOCUSQUARE/data_deletion.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://a51.io/FOCUSQUARE/data_deletion.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://a51.io/FOCUSQUARE/de/datenloeschung.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://a51.io/FOCUSQUARE/data_deletion.html"/>
+  </url>
+  <url>
+    <loc>https://a51.io/FOCUSQUARE/de/datenloeschung.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://a51.io/FOCUSQUARE/data_deletion.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://a51.io/FOCUSQUARE/de/datenloeschung.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://a51.io/FOCUSQUARE/data_deletion.html"/>
+  </url>
 </urlset>

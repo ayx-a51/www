@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FOCUSQUARE – Fokus-Timer</title>
+<meta name="description" content="FOCUSQUARE – einfacher Fokus-Timer für Android, iPhone und iPad mit 8 anpassbaren Squares und Sync zwischen deinen Geräten. Ein Fingertipp. Voller Fokus.">
+<meta name="theme-color" content="#0C0C0C">
+<meta property="og:title" content="FOCUSQUARE – Fokus-Timer">
+<meta property="og:description" content="Einfacher Fokus-Timer mit 8 anpassbaren Squares und Sync zwischen deinen Geräten. Ein Fingertipp. Voller Fokus.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="A51">
+<meta property="og:url" content="https://a51.io/FOCUSQUARE/de/">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://a51.io/FOCUSQUARE/img/og-de.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6835436554">
+<link rel="canonical" href="https://a51.io/FOCUSQUARE/de/">
+<link rel="alternate" hreflang="en" href="https://a51.io/FOCUSQUARE/">
+<link rel="alternate" hreflang="de" href="https://a51.io/FOCUSQUARE/de/">
+<link rel="alternate" hreflang="x-default" href="https://a51.io/FOCUSQUARE/">
+<link rel="icon" href="../FOCUSQUARE.svg">
+<style>
+:root{
+  --bg:#0C0C0C;
+  --maroon:#800000;
+  --red:#B71C1C;
+  --blue:#0D47A1;
+  --gold:#B8860B;
+  --green:#079E69;
+  --teal:#079B8C;
+  --dgreen:#1B5E20;
+  --white:#FFFFFF;
+  --gray:#9D9D9D;
+  --line:#262626;
+  --panel:#141414;
+  --r:20%;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+html,body{overflow-x:hidden;overflow-x:clip}
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:-apple-system,"Segoe UI",system-ui,Roboto,"Helvetica Neue",Arial,sans-serif;
+  line-height:1.4;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--white);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:clamp(20px,5vw,48px)}
+
+/* ---------- header ---------- */
+.top{display:flex;align-items:center;gap:14px;padding-block:clamp(16px,2.5vw,28px)}
+.top img{width:clamp(38px,4vw,46px);height:auto}
+.top .name{font-weight:900;letter-spacing:.06em;font-size:clamp(1rem,2vw,1.2rem)}
+.top .toplink{margin-left:auto;color:var(--gray);text-decoration:none;font-weight:700;font-size:.9rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);border-radius:12px;padding:.55em 1em;white-space:nowrap}
+.top .toplink:hover{color:var(--white);border-color:var(--white)}
+.top .toplink+.toplink{margin-left:0}
+/* Language switcher (EN / DE): it takes the free space after the name, so the
+   store links follow it. */
+.top .langs{margin-left:auto;display:flex;gap:2px}
+.top .langs a{color:var(--gray);text-decoration:none;font-weight:700;font-size:.85rem;letter-spacing:.08em;border-radius:10px;padding:.55em .6em;white-space:nowrap}
+.top .langs a:hover{color:var(--white)}
+.top .langs a[aria-current]{color:var(--white);box-shadow:inset 0 0 0 1px var(--line)}
+.top .langs~.toplink{margin-left:0}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(40px,7vw,110px)}
+/* Crossword wordmark: FOCUS across, SQUARE down, sharing the S (in a red
+   app-style tile). The tagline and CTA fill the hole left of the vertical
+   word — .heroLeft owns the grid, the h1 contributes its letter cells via
+   display:contents, and .heroCopy occupies columns 1-4 under row 1. */
+/* The rows are at least a cell tall and grow only if the copy beside the
+   letters needs more: on the narrowest phones, and more so in German, it
+   would otherwise run under the squares below. */
+.heroLeft{--cell:clamp(48px,7vw,82px);--cgap:clamp(6px,.9vw,12px);display:grid;grid-template-columns:repeat(5,var(--cell));grid-auto-rows:minmax(var(--cell),auto);gap:var(--cgap)}
+.xword{display:contents}
+.xword b{font-weight:900;font-size:calc(var(--cell)*.78);line-height:1;display:grid;place-items:center;color:var(--white)}
+.xword .s{background:var(--red);border-radius:22%}
+.xword .q{grid-column:5}
+@supports ((-webkit-text-stroke:2px #fff)){
+  .xword .q{color:transparent;-webkit-text-stroke:max(1.5px,calc(var(--cell)*.032)) var(--white)}
+}
+/* A centered stroke over a transparent fill draws both edges of every stem, so
+   the inner edges meet and cross inside letters that join -- the A bar, the R
+   leg, the Q tail, the E arms. That tangle is what showed on Android Chrome.
+   Painting the stroke first and then filling the glyph in the page color hides
+   the inner half, leaving one clean outline per letter; the width is doubled
+   because only the outer half now shows. */
+@supports ((-webkit-text-stroke:2px #fff) and (paint-order:stroke)){
+  .xword .q{color:var(--bg);-webkit-text-stroke:max(3px,calc(var(--cell)*.064)) var(--white);paint-order:stroke fill}
+}
+.heroCopy{grid-column:1/5;grid-row:2/7;align-self:start;padding-top:clamp(10px,1.6vw,26px);padding-right:clamp(8px,1.4vw,22px)}
+.tag{margin-top:clamp(18px,2.6vw,30px);color:var(--gray);font-size:clamp(1rem,1.6vw,1.25rem);max-width:34ch}
+.pitch{margin-top:.9em;font-weight:900;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(1.15rem,2.2vw,1.6rem)}
+.free{margin-top:14px;color:var(--gray);font-size:.88rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+/* Apple's and Google's official badges, unmodified: the black App Store badge first,
+   both the same height (40-56px), at least a quarter of that height as clear space.
+   They shrink to stay side by side: together they are 6.35 times as wide as tall. */
+.stores{container-type:inline-size;display:flex;flex-wrap:wrap;gap:14px;margin-top:clamp(22px,3vw,36px)}
+.badge{--bh:clamp(40px,calc((100cqi - 14px) / 6.35),56px);display:block;border-radius:calc(var(--bh) * .18)}
+.badge img{display:block;height:56px;width:auto}
+@supports (width:1cqi){.badge img{height:var(--bh)}}
+.badge:focus-visible{outline:2px solid var(--white);outline-offset:4px}
+
+.hero-art{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.8vw,22px)}
+.hero-art .hsq{aspect-ratio:1;border-radius:var(--r);display:grid;place-items:center}
+.hero-art .hsq svg{width:46%;height:46%;fill:var(--white)}
+
+/* generic colored square */
+.c-red{background:var(--red)} .c-blue{background:var(--blue)} .c-gold{background:var(--gold)}
+.c-green{background:var(--green)} .c-teal{background:var(--teal)} .c-dgreen{background:var(--dgreen)}
+.c-maroon{background:var(--maroon)}
+
+/* ---------- section kicker ---------- */
+section{padding-block:clamp(48px,7vw,104px)}
+.kicker{display:flex;align-items:baseline;gap:.6em;border-top:5px solid var(--white);padding-top:16px;margin-bottom:clamp(30px,4.5vw,60px);font-weight:900;text-transform:uppercase;letter-spacing:.1em;font-size:clamp(1.5rem,3.4vw,2.4rem)}
+/* Section accent, in place of the old 01/02/03 numeral. As a filled tile it
+   can carry the real app red, which was too dark to read as a numeral here. */
+.kicker .n{width:.62em;height:.62em;border-radius:22%;flex:none;align-self:center}
+.ticks{margin-left:auto;display:flex;gap:6px;align-self:center}
+.ticks i{width:10px;height:10px;border-radius:3px;display:block}
+
+/* ---------- method ---------- */
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px)}
+.step .art{aspect-ratio:1;border-radius:var(--r);background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;margin-bottom:18px}
+.step .mini{display:grid;grid-template-columns:1fr 1fr;gap:12%;width:52%;aspect-ratio:1}
+.step .mini i{display:block;border-radius:var(--r);aspect-ratio:1}
+.step .solo{width:52%;aspect-ratio:1;border-radius:var(--r);display:grid;place-items:center;font-weight:800;font-size:clamp(1.1rem,2.2vw,1.7rem);letter-spacing:.02em}
+.step .pause{display:flex;gap:18%;width:24%;aspect-ratio:1.4;align-items:stretch;justify-content:center}
+.step .pause i{display:block;width:34%;background:var(--white);border-radius:6px}
+.step .num{color:var(--gray);font-weight:900;font-size:clamp(.85rem,1.3vw,1rem);letter-spacing:.16em}
+.step h3{font-weight:900;text-transform:uppercase;font-size:clamp(1.15rem,2vw,1.5rem);letter-spacing:.02em;margin-top:.2em}
+.step p{color:var(--gray);font-size:clamp(.95rem,1.4vw,1.05rem);margin-top:.35em}
+
+/* details */
+details{border:1px solid var(--line);border-radius:16px;margin-top:clamp(26px,4vw,44px);background:var(--panel)}
+details summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.7em;font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:.95rem;padding:1em 1.2em}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"+" / "";font-weight:900;font-size:1.3em;line-height:1;width:1em;text-align:center;flex:none}
+details[open] summary::before{content:"\2212" / ""}
+details .dbody{padding:0 1.2em 1.2em 3em;color:#A9A9A9;font-size:.97rem;max-width:70ch}
+
+/* ---------- features ---------- */
+.tiles{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,34px)}
+.tiles .sq{aspect-ratio:1;border-radius:var(--r);display:grid;place-items:center}
+.tiles .sq svg{width:42%;height:42%;fill:var(--white)}
+.tiles h3{font-weight:900;text-transform:uppercase;font-size:clamp(1rem,1.5vw,1.15rem);letter-spacing:.02em;margin-top:14px}
+.tiles p{color:var(--gray);font-size:clamp(.9rem,1.3vw,.98rem);margin-top:.3em}
+.tiles p strong{color:var(--white);font-weight:900;letter-spacing:.04em;font-size:.82em}
+@media (prefers-reduced-motion:no-preference){
+  .tiles .sq,.hero-art .hsq{transition:transform .18s ease}
+  .feat:hover .sq,.hero-art .hsq:hover{transform:translateY(-5px)}
+}
+.plus{margin-top:clamp(26px,4vw,44px);border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:1.1em 1.3em;color:var(--gray);font-size:.97rem}
+.plus strong{color:var(--white);font-weight:900;letter-spacing:.04em}
+
+/* ---------- notification band ---------- */
+.band{border-radius:24px;background:#231313;border:1px solid #3A1F1F;padding:clamp(28px,4.5vw,56px);text-align:center;margin-bottom:clamp(30px,4.5vw,60px)}
+.band h3{font-size:clamp(1.5rem,3.2vw,2.3rem);font-weight:900;letter-spacing:-.01em}
+.band p{color:var(--gray);margin-top:.6em;font-size:clamp(.95rem,1.4vw,1.05rem);max-width:52ch;margin-inline:auto}
+.band img{max-width:620px;width:100%;margin:clamp(20px,3vw,32px) auto 0;border-radius:16px}
+
+/* ---------- screens ---------- */
+.shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2.4vw,28px);align-items:start}
+figure{margin:0}
+.shot .panelbox{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:clamp(10px,1.4vw,16px)}
+.shot img{width:100%;border-radius:16px;aspect-ratio:480/1026;object-fit:cover}
+.shot figcaption{color:var(--gray);font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;margin-top:12px}
+
+/* ---------- cta ---------- */
+.cta h2{font-size:clamp(2.6rem,8.5vw,6.6rem);font-weight:900;line-height:.92;letter-spacing:-.03em;text-transform:uppercase}
+.cta h2 .hollow{color:var(--white)}
+@supports ((-webkit-text-stroke:2px #fff)){
+  .cta h2 .hollow{color:transparent;-webkit-text-stroke:clamp(1.5px,.24vw,2.5px) var(--white)}
+}
+@supports ((-webkit-text-stroke:2px #fff) and (paint-order:stroke)){
+  .cta h2 .hollow{color:var(--bg);-webkit-text-stroke:clamp(3px,.48vw,5px) var(--white);paint-order:stroke fill}
+}
+.cta .stores{margin-top:clamp(24px,3.4vw,40px)}
+
+/* ---------- footer ---------- */
+footer{border-top:5px solid var(--white);padding-block:clamp(28px,4vw,48px);margin-top:clamp(30px,5vw,70px)}
+footer .frow{display:flex;flex-wrap:wrap;align-items:center;gap:18px clamp(20px,3vw,36px)}
+footer img{width:34px;height:auto}
+footer a{color:var(--gray);text-decoration:none;font-size:.92rem;display:inline-block;padding-block:.55em}
+footer a:hover{color:var(--white);text-decoration:underline}
+footer .copy{margin-left:auto;color:var(--gray);font-size:.92rem}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;padding-block:clamp(28px,6vw,60px)}
+  /* Stacked hero: letter cells scale to the content width, so the copy
+     hole beside the vertical word stays wide enough to read in. */
+  .heroLeft{--cell:min(82px,calc((100vw - 2*clamp(20px,5vw,48px) - 4*var(--cgap))/5))}
+  .hero-art{grid-template-columns:repeat(3,1fr)}
+  .steps{grid-template-columns:1fr;gap:26px}
+  .step{display:grid;grid-template-columns:110px 1fr;gap:18px;align-items:center}
+  .step .art{margin-bottom:0}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .shots{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ticks{display:none}
+}
+/* The two store links need about 640px beside the name and the language
+   switcher; below that they hide (the badges are right under the header). */
+@media (max-width:640px){
+  .top .toplink{display:none}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "FOCUSQUARE",
+  "alternateName": "FOCUSQUARE – Fokus-Timer",
+  "description": "Ein einfacher Fokus-Timer für Android, iPhone und iPad mit acht anpassbaren Squares und Sync zwischen deinen Geräten. Ein Fingertipp. Voller Fokus.",
+  "url": "https://a51.io/FOCUSQUARE/de/",
+  "image": "https://a51.io/FOCUSQUARE/img/og-de.png",
+  "operatingSystem": "ANDROID, IOS",
+  "applicationCategory": "LifestyleApplication",
+  "installUrl": "https://apps.apple.com/app/id6835436554",
+  "downloadUrl": "https://play.google.com/store/apps/details?id=io.a51.focusquare&amp;hl=de",
+  "sameAs": [
+    "https://apps.apple.com/app/id6835436554",
+    "https://play.google.com/store/apps/details?id=io.a51.focusquare&amp;hl=de"
+  ],
+  "inLanguage": [
+    "en",
+    "de"
+  ],
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://a51.io/#organization",
+    "name": "A51",
+    "url": "https://a51.io/",
+    "logo": "https://a51.io/img/a51.png",
+    "email": "ayx@a51.io"
+  }
+}
+</script>
+</head>
+<body>
+
+<header class="wrap top">
+  <img src="../FOCUSQUARE.svg" alt="" width="46" height="46">
+  <span class="name">FOCUSQUARE</span>
+  <nav class="langs" aria-label="Sprache">
+    <a href="../index.html" hreflang="en" lang="en" title="English" aria-label="English">EN</a>
+    <a href="index.html" hreflang="de" lang="de" title="Deutsch" aria-label="Deutsch" aria-current="page">DE</a>
+  </nav>
+  <a class="toplink" href="https://apps.apple.com/app/id6835436554">App&nbsp;Store</a>
+  <a class="toplink" href="https://play.google.com/store/apps/details?id=io.a51.focusquare&amp;hl=de">Google&nbsp;Play</a>
+</header>
+
+<main>
+
+  <section class="wrap hero" aria-label="Einführung">
+    <div class="heroLeft">
+      <h1 class="xword" aria-label="FOCUSQUARE"><b aria-hidden="true">F</b><b aria-hidden="true">O</b><b aria-hidden="true">C</b><b aria-hidden="true">U</b><b class="s" aria-hidden="true">S</b><b class="q" aria-hidden="true">Q</b><b class="q" aria-hidden="true">U</b><b class="q" aria-hidden="true">A</b><b class="q" aria-hidden="true">R</b><b class="q" aria-hidden="true">E</b></h1>
+      <div class="heroCopy">
+        <p class="tag">Einfacher Fokus-Timer mit 8 anpassbaren Squares und Sync zwischen deinen Geräten.</p>
+        <p class="pitch">Ein Fingertipp. Voller Fokus.</p>
+        <div class="stores">
+          <a class="badge" href="https://apps.apple.com/app/id6835436554"><img src="../img/badge-app-store-de.svg" width="120" height="40" alt="Laden im App Store"></a>
+          <a class="badge" href="https://play.google.com/store/apps/details?id=io.a51.focusquare&amp;hl=de"><img src="../img/badge-google-play-de.png" width="646" height="192" alt="Jetzt bei Google Play"></a>
+        </div>
+        <p class="free">Kostenlos &middot; iPhone, iPad &amp; Android &middot; In&#8209;App&#8209;Käufe</p>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="hsq c-red"><svg viewBox="0 0 24 24"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg></div>
+      <div class="hsq c-blue"><svg viewBox="0 0 24 24"><path d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z"/><path d="M17.5 10.5c.88 0 1.73.09 2.5.26V9.24C19.21 9.09 18.36 9 17.5 9c-1.7 0-3.24.29-4.5.83v1.66c1.13-.64 2.7-.99 4.5-.99zM13 12.49v1.66c1.13-.64 2.7-.99 4.5-.99.88 0 1.73.09 2.5.26V11.9c-.79-.15-1.64-.24-2.5-.24-1.7 0-3.24.3-4.5.83zm4.5 1.84c-1.7 0-3.24.29-4.5.83v1.66c1.13-.64 2.7-.99 4.5-.99.88 0 1.73.09 2.5.26v-1.52c-.79-.16-1.64-.24-2.5-.24z"/></svg></div>
+      <div class="hsq c-gold"><svg viewBox="0 0 24 24"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3 1 9l11 6 9-4.91V17h2V9L12 3z"/></svg></div>
+      <div class="hsq c-green"><svg viewBox="0 0 24 24"><path d="M20.57 14.86 22 13.43 20.57 12 17 15.57 8.43 7 12 3.43 10.57 2 9.14 3.43 7.71 2 5.57 4.14 4.14 2.71 2.71 4.14l1.43 1.43L2 7.71l1.43 1.43L2 10.57 3.43 12 7 8.43 15.57 17 12 20.57 13.43 22l1.43-1.43L16.29 22l2.14-2.14 1.43 1.43 1.43-1.43-1.43-1.43L22 16.29z"/></svg></div>
+      <div class="hsq c-teal"><svg viewBox="0 0 24 24"><circle cx="12" cy="6" r="2"/><path d="M21 16v-2c-2.24 0-4.16-.96-5.6-2.68l-1.34-1.6C13.68 9.26 13.12 9 12.53 9h-1.05c-.59 0-1.15.26-1.53.72l-1.34 1.6C7.16 13.04 5.24 14 3 14v2c2.77 0 5.19-1.17 7-3.25V15l-3.88 1.55C5.45 16.82 5 17.48 5 18.21 5 19.2 5.8 20 6.79 20H9v-.5c0-1.38 1.12-2.5 2.5-2.5h3c.28 0 .5.22.5.5s-.22.5-.5.5h-3c-.83 0-1.5.67-1.5 1.5v.5h7.21C18.2 20 19 19.2 19 18.21c0-.73-.45-1.39-1.12-1.66L14 15v-2.25C15.81 14.83 18.23 16 21 16z"/></svg></div>
+      <div class="hsq c-dgreen"><svg viewBox="0 0 24 24"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></div>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="k-method">
+    <h2 class="kicker" id="k-method"><span class="n c-red" aria-hidden="true"></span>Die Methode
+      <span class="ticks" aria-hidden="true"><i class="c-red"></i><i class="c-blue"></i><i class="c-gold"></i><i class="c-green"></i><i class="c-teal"></i><i class="c-dgreen"></i></span>
+    </h2>
+    <ol class="steps">
+      <li class="step">
+        <div class="art" aria-hidden="true">
+          <div class="mini"><i class="c-red"></i><i class="c-blue"></i><i class="c-gold"></i><i class="c-green"></i></div>
+        </div>
+        <div>
+          <span class="num">SCHRITT 1</span>
+          <h3>Square wählen</h3>
+          <p>25–60 Minuten. Du entscheidest.</p>
+        </div>
+      </li>
+      <li class="step">
+        <div class="art" aria-hidden="true">
+          <div class="solo c-red">25:00</div>
+        </div>
+        <div>
+          <span class="num">SCHRITT 2</span>
+          <h3>Bei der Sache bleiben</h3>
+          <p>Nur eine Aufgabe, bis der Alarm klingelt.</p>
+        </div>
+      </li>
+      <li class="step">
+        <div class="art" aria-hidden="true">
+          <div class="pause"><i></i><i></i></div>
+        </div>
+        <div>
+          <span class="num">SCHRITT 3</span>
+          <h3>Pause. Wiederholen.</h3>
+          <p>Kurz abschalten, dann die nächste Runde.</p>
+        </div>
+      </li>
+    </ol>
+    <details>
+      <summary>Warum Squares funktionieren</summary>
+      <div class="dbody">
+        <p>Ein festes Square macht aus „ich sollte daran arbeiten“ ein Vorhaben, das du wirklich abschließen kannst, und der Countdown gibt der Runde ein greifbares Ende. Genau dieses Ende schützt konzentriertes Arbeiten: Eine Aufgabe gehört dem Square, alles andere wartet. Jedes abgeschlossene Square ist außerdem ein festgehaltener Erfolg, und die Erfolge summieren sich.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="wrap" aria-labelledby="k-features">
+    <h2 class="kicker" id="k-features"><span class="n c-gold" aria-hidden="true"></span>Funktionen
+      <span class="ticks" aria-hidden="true"><i class="c-red"></i><i class="c-blue"></i><i class="c-gold"></i><i class="c-green"></i><i class="c-teal"></i><i class="c-dgreen"></i></span>
+    </h2>
+    <ul class="tiles">
+      <li class="feat">
+        <div class="sq c-red"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="3.5"/><path d="M12 4a8 8 0 0 1 8 8h-2a6 6 0 0 0-12 0H4a8 8 0 0 1 8-8z"/></svg></div>
+        <h3>Ein Fingertipp genügt</h3>
+        <p>Tippe auf ein Square – schon läuft es.</p>
+      </li>
+      <li class="feat">
+        <div class="sq c-blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg></div>
+        <h3>Ohne Ablenkung</h3>
+        <p>Vollbild in Farbe. Kein Text. Kein Durcheinander.</p>
+      </li>
+      <li class="feat">
+        <div class="sq c-gold"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></div>
+        <h3>Widgets</h3>
+        <p>Starten, ohne die App zu öffnen: vom Startbildschirm, auf dem iPhone auch vom Sperrbildschirm und aus dem Kontrollzentrum. <strong>FOCUSQUARE+</strong></p>
+      </li>
+      <li class="feat">
+        <div class="sq c-green"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6v-5a6 6 0 0 0-5-5.91V4a1 1 0 1 0-2 0v1.09A6 6 0 0 0 6 11v5l-2 2v1h16v-1l-2-2z"/></svg></div>
+        <h3>Live-Countdown</h3>
+        <p>Unter Android in der Benachrichtigungs&shy;leiste, beim iPhone auf dem Sperrbildschirm und in der Dynamic Island (iOS&nbsp;26).</p>
+      </li>
+      <li class="feat">
+        <div class="sq c-teal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h3v8H4zM10.5 4h3v16h-3zM17 8h3v12h-3z"/></svg></div>
+        <h3>Statistik</h3>
+        <p>Vom Tag bis zum ganzen Verlauf. Minuten oder abgeschlossene Timer.</p>
+      </li>
+      <li class="feat">
+        <div class="sq c-dgreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4V1L8 5l4 4V6a6 6 0 0 1 5.65 8.03l1.46 1.46A8 8 0 0 0 12 4zm0 14a6 6 0 0 1-5.65-8.03L4.89 8.51A8 8 0 0 0 12 20v3l4-4-4-4v3z"/></svg></div>
+        <h3>Sync auf allen Geräten</h3>
+        <p>Optionale Anmeldung mit Apple oder Google. Als Gast voll nutzbar.</p>
+      </li>
+    </ul>
+    <p class="plus"><strong>FOCUSQUARE+</strong> – acht Timer statt vier, mehr Farben und Symbole, dein ganzer Verlauf, Widgets.</p>
+  </section>
+
+  <section class="wrap" aria-labelledby="k-app">
+    <h2 class="kicker" id="k-app"><span class="n c-teal" aria-hidden="true"></span>Die App
+      <span class="ticks" aria-hidden="true"><i class="c-red"></i><i class="c-blue"></i><i class="c-gold"></i><i class="c-green"></i><i class="c-teal"></i><i class="c-dgreen"></i></span>
+    </h2>
+    <div class="band">
+      <h3>Der Timer läuft auch außerhalb der&nbsp;App weiter.</h3>
+      <p>Unter Android stehen Countdown und Fortschritt direkt in der Benachrichtigung – pausieren und fortsetzen kannst du gleich dort. Auf dem iPhone ab iOS&nbsp;26 stehen sie auf dem Sperrbildschirm und in der Dynamic Island. Der Timer zählt weiter, auch wenn die App geschlossen ist, und am Ende klingelt ein Alarm.</p>
+      <img src="../img/shot-notification.png" width="720" height="265" alt="Live-Benachrichtigung mit einem Countdown von 41:28, einem Fortschrittsbalken und der Aktion „Pause“">
+    </div>
+    <div class="shots">
+      <figure class="shot">
+        <div class="panelbox"><img src="../img/shot-grid.png" width="480" height="1026" alt="Hauptbildschirm der App: sechs farbige Timer-Squares, beschriftet mit 45, 30, 60, 25, 20 und 40 Minuten" loading="lazy"></div>
+        <figcaption>Die ganze App</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="panelbox"><img src="../img/shot-timer.png" width="480" height="1026" alt="Laufender Timer im Vollbild: 44:55 in Weiß auf einfarbig rotem Grund, mit Pause- und Stopp-Button" loading="lazy"></div>
+        <figcaption>Läuft</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="panelbox"><img src="../img/shot-stats.png" width="480" height="1026" alt="Wochenstatistik der abgeschlossenen Timer: Balkendiagramm mit einem farbigen Balken pro Square" loading="lazy"></div>
+        <figcaption>Statistik</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="panelbox"><img src="../img/shot-widgets.jpg" width="480" height="1066" alt="Android-Startbildschirm mit zwei FOCUSQUARE-Widgets: einem grünen Square mit 25 Minuten und einem roten mit 45 Minuten" loading="lazy"></div>
+        <figcaption>Widgets</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap cta" aria-label="Herunterladen">
+    <h2>Ein Fingertipp.<br><span class="hollow">Voller Fokus.</span></h2>
+    <div class="stores">
+      <a class="badge" href="https://apps.apple.com/app/id6835436554"><img src="../img/badge-app-store-de.svg" width="120" height="40" alt="Laden im App Store" loading="lazy"></a>
+      <a class="badge" href="https://play.google.com/store/apps/details?id=io.a51.focusquare&amp;hl=de"><img src="../img/badge-google-play-de.png" width="646" height="192" alt="Jetzt bei Google Play" loading="lazy"></a>
+    </div>
+    <p class="free">Kostenlos &middot; iPhone, iPad &amp; Android &middot; In&#8209;App&#8209;Käufe</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap frow">
+    <img src="../FOCUSQUARE.svg" alt="FOCUSQUARE-Logo" width="34" height="34">
+    <a href="datenschutz.html">Datenschutz</a>
+    <a href="datenloeschung.html">Datenlöschung</a>
+    <a href="mailto:ayx@a51.io">ayx@a51.io</a>
+    <span class="copy">© <a href="https://a51.io">A51</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

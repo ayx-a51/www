@@ -11,12 +11,17 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="A51">
 <meta property="og:url" content="https://a51.io/FOCUSQUARE/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="de_DE">
 <meta property="og:image" content="https://a51.io/FOCUSQUARE/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="apple-itunes-app" content="app-id=6835436554">
 <link rel="canonical" href="https://a51.io/FOCUSQUARE/">
+<link rel="alternate" hreflang="en" href="https://a51.io/FOCUSQUARE/">
+<link rel="alternate" hreflang="de" href="https://a51.io/FOCUSQUARE/de/">
+<link rel="alternate" hreflang="x-default" href="https://a51.io/FOCUSQUARE/">
 <link rel="icon" href="FOCUSQUARE.svg">
 <style>
 :root{
@@ -57,6 +62,13 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--white);outline-off
 .top .toplink{margin-left:auto;color:var(--gray);text-decoration:none;font-weight:700;font-size:.9rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);border-radius:12px;padding:.55em 1em;white-space:nowrap}
 .top .toplink:hover{color:var(--white);border-color:var(--white)}
 .top .toplink+.toplink{margin-left:0}
+/* Language switcher (EN / DE): it takes the free space after the name, so the
+   store links follow it. */
+.top .langs{margin-left:auto;display:flex;gap:2px}
+.top .langs a{color:var(--gray);text-decoration:none;font-weight:700;font-size:.85rem;letter-spacing:.08em;border-radius:10px;padding:.55em .6em;white-space:nowrap}
+.top .langs a:hover{color:var(--white)}
+.top .langs a[aria-current]{color:var(--white);box-shadow:inset 0 0 0 1px var(--line)}
+.top .langs~.toplink{margin-left:0}
 
 /* ---------- hero ---------- */
 .hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(40px,7vw,110px)}
@@ -64,7 +76,10 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--white);outline-off
    app-style tile). The tagline and CTA fill the hole left of the vertical
    word — .heroLeft owns the grid, the h1 contributes its letter cells via
    display:contents, and .heroCopy occupies columns 1-4 under row 1. */
-.heroLeft{--cell:clamp(48px,7vw,82px);--cgap:clamp(6px,.9vw,12px);display:grid;grid-template-columns:repeat(5,var(--cell));grid-auto-rows:var(--cell);gap:var(--cgap)}
+/* The rows are at least a cell tall and grow only if the copy beside the
+   letters needs more: on the narrowest phones, and more so in German, it
+   would otherwise run under the squares below. */
+.heroLeft{--cell:clamp(48px,7vw,82px);--cgap:clamp(6px,.9vw,12px);display:grid;grid-template-columns:repeat(5,var(--cell));grid-auto-rows:minmax(var(--cell),auto);gap:var(--cgap)}
 .xword{display:contents}
 .xword b{font-weight:900;font-size:calc(var(--cell)*.78);line-height:1;display:grid;place-items:center;color:var(--white)}
 .xword .s{background:var(--red);border-radius:22%}
@@ -192,7 +207,9 @@ footer .copy{margin-left:auto;color:var(--gray);font-size:.92rem}
   .shots{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ticks{display:none}
 }
-@media (max-width:420px){
+/* The two store links need about 640px beside the name and the language
+   switcher; below that they hide (the badges are right under the header). */
+@media (max-width:640px){
   .top .toplink{display:none}
 }
 </style>
@@ -238,6 +255,10 @@ footer .copy{margin-left:auto;color:var(--gray);font-size:.92rem}
 <header class="wrap top">
   <img src="FOCUSQUARE.svg" alt="" width="46" height="46">
   <span class="name">FOCUSQUARE</span>
+  <nav class="langs" aria-label="Language">
+    <a href="index.html" hreflang="en" lang="en" title="English" aria-label="English" aria-current="page">EN</a>
+    <a href="de/index.html" hreflang="de" lang="de" title="Deutsch" aria-label="Deutsch">DE</a>
+  </nav>
   <a class="toplink" href="https://apps.apple.com/app/id6835436554">App&nbsp;Store</a>
   <a class="toplink" href="https://play.google.com/store/apps/details?id=io.a51.focusquare">Google&nbsp;Play</a>
 </header>
