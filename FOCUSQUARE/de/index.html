@@ -102,9 +102,10 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--white);outline-off
 .free{margin-top:14px;color:var(--gray);font-size:.88rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
 /* Apple's and Google's official badges, unmodified: the black App Store badge first,
    both the same height (40-56px), at least a quarter of that height as clear space.
-   They shrink to stay side by side: together they are 6.35 times as wide as tall. */
+   They shrink to stay side by side: together the German ones are 6.36 times as wide as tall,
+   a little more than the English ones, and 6.37 leaves room for rounding. */
 .stores{container-type:inline-size;display:flex;flex-wrap:wrap;gap:14px;margin-top:clamp(22px,3vw,36px)}
-.badge{--bh:clamp(40px,calc((100cqi - 14px) / 6.35),56px);display:block;border-radius:calc(var(--bh) * .18)}
+.badge{--bh:clamp(40px,calc((100cqi - 14px) / 6.37),56px);display:block;border-radius:calc(var(--bh) * .18)}
 .badge img{display:block;height:56px;width:auto}
 @supports (width:1cqi){.badge img{height:var(--bh)}}
 .badge:focus-visible{outline:2px solid var(--white);outline-offset:4px}
