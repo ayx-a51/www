@@ -42,7 +42,7 @@
   <div class="pagehead">
     <p class="kicker">Legal</p>
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: 16 November 2026</p>
+    <p class="updated">Last updated: 29 December 2026</p>
     <p class="intro">FOCUSQUARE is a focus timer. It records how long you
     focused — not what you were working on. This page describes exactly what
     leaves your device and what does not.</p>
@@ -58,14 +58,20 @@
     your device too, and moves to your account if you sign in later.</p>
 
     <h2>What we store when you sign in</h2>
-    <p>Signing in is optional. You can sign in with Apple or with Google, on
-    Android as well as on iPhone and iPad. If you sign in with Google, Google
+    <p>Signing in is optional. You can sign in with Apple, with Google, or
+    with an email address and a password, on Android as well as on iPhone and
+    iPad. If you sign in with Google, Google
     provides us with your email address, your display name and your profile
     picture; Google may also use your IP address to estimate your general
     location to prevent fraud, which we do not receive. If you sign in with
     Apple, Apple provides us with your email address — or, if you choose to
     hide it, a private relay address that forwards to you — and the name you
-    choose to share. The following is then stored in your account so it can
+    choose to share. If you sign in with an email address and a password, we
+    receive that email address; your password goes to Firebase Authentication,
+    which keeps only a protected (hashed) form of it, so neither we nor the
+    app can read it. Firebase also sends, on our behalf, the email that
+    confirms your address and the one that resets your password when you ask
+    for it. The following is then stored in your account so it can
     sync between your devices and be restored if you change phone:</p>
     <ul>
       <li>Your timers — the length you set, and the colour and icon you chose
@@ -74,11 +80,11 @@
       how many minutes those sessions ran.</li>
       <li>Your display settings, such as which metric you want shown first.</li>
     </ul>
-    <p>If your Apple and Google sign-ins use the same email address, FOCUSQUARE
-    links them to one account, so both open the same timers, statistics and
-    paid plan; the account then records both sign-in methods. A private relay
-    address from Apple matches no Google account, so signing in with it creates
-    a separate account.</p>
+    <p>If your sign-ins with Apple, with Google and with an email address use
+    the same email address, FOCUSQUARE links them to one account, so all of
+    them open the same timers, statistics and paid plan; the account then
+    records each sign-in method. A private relay address from Apple matches no
+    other account, so signing in with it creates a separate account.</p>
     <p>Reminder settings and the times you choose are kept on your device.
     Notifications are scheduled locally by your phone; we are not involved in
     sending them and we do not know whether you act on them. On iPhone and iPad
@@ -122,7 +128,8 @@
     <h2>Deleting your data</h2>
     <p>You can delete your account and its data from inside the app, under
     <strong>Settings</strong>. This removes your timers, your statistics and
-    your sign-in account. If you signed in with Apple, it also revokes
+    your sign-in account, with its email address and password. If you signed
+    in with Apple, it also revokes
     FOCUSQUARE's access to your Apple Account. You can also request deletion by
     email — see our <a href="data_deletion.html">Data Deletion Policy</a>.</p>
 
